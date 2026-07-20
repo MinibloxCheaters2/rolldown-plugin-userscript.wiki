@@ -15,8 +15,7 @@ First of all, we need to disable the built-in minification from Rolldown
 ```
 you could call it a day and leave it there (or just limit it to `dce-only`), or use `oxc-minify` (what Rolldown uses for minification) and make a light plugin wrapper thing around it:
 ```ts
-// from Vape Rewrite.
-import { MinifyOptions, minifySync } from "oxc-minify";
+// from Vape Rewrite.import { MinifyOptions, minifySync } from "oxc-minify";
 import type { Plugin } from "rolldown";
 import { withFilter } from "rolldown/filter";
 
@@ -29,7 +28,11 @@ function minifyPlugin(opts?: Opts): Plugin {
 			renderChunk: {
 				order: "pre",
 				handler(code, chunk) {
-					return minifySync(chunk.fileName, code, opts).code;
+					const result = minifySync(chunk.fileName, code, {
+						sourcemap: true,
+						...opts,
+					});
+					return { code: result.code, map: result.map };
 				},
 			}
 		},
