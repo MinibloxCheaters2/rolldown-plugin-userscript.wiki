@@ -51,14 +51,6 @@ plugins: [
 	// this MUST be before UserScript, so the comments from it won't be removed.
 +	process.env.NODE_ENV === "production" ? minify() : undefined,
 	// avoid putting things above here, because they won't be minified. the UserScript plugin only adds comments that are **required at runtime**, so we MUST make it not minified here.
-	userscript((meta: string) => {
-		const newMeta = meta
-			.replace("process.env.AUTHOR", packageJson.author?.name ?? "Unspecified")
-			.replace("process.env.VERSION", packageJson.version)
-			.replace("process.env.NAME", REAL_CLIENT_NAME);
-		return newMeta;
-	}, {
-		threadNumber: 8 // I don't even use multi-threading, why am I doing this?
-	}),
+	userscript(...),
 ]
 ```
