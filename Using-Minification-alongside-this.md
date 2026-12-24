@@ -1,5 +1,13 @@
 Minification in Rolldown breaks this plugin (it removes comments), but you can work around it. This is how I do it in [Vape Rewrite](https://codeberg.org/Miniblox/VapeRewrite) while still using Oxc to get near same performance as if it was enabled:
 
+## New method
+
+Use the `metadataExperiment` option with the same condition you're using for the `minify` option.
+
+## Old method
+
+This doesn't seem to work well anymore, not sure though.
+
 First of all, we need to disable the built-in minification from Rolldown
 ```patch
 		output: {
